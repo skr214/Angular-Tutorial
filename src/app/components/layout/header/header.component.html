@@ -19,11 +19,27 @@
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                         aria-expanded="false">
+                        Logic Building
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" routerLink="dynamic-reactive-form">Dynamic Reactive Form</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
                         Key Concepts
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" routerLink="signal">Signal</a></li>
-                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" routerLink="lifecycle-hooks">Component lifecycle</a></li>
                         <li>
                             <hr class="dropdown-divider">
                         </li>
@@ -31,12 +47,10 @@
                     </ul>
                 </li>
             </ul>
-            <form class="d-flex" role="search">
-                <button class="btn btn-outline-success me-2" type="button"
-                    (click)="onLogin()">{{isLogedin?'Logout':'Login'}}</button>
-                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                <button class="btn btn-outline-success" type="submit">Search</button>
-            </form>
+            <mat-slide-toggle class="me-2" [(ngModel)]="isChecked" (click)="toggel()">
+                {{isChecked? 'Dark Mode':'Light Mode'}}</mat-slide-toggle>
+            <button class="btn btn-outline-success me-2" type="button"
+                (click)="onLogin()">{{isLogedin?'Logout':'Login'}}</button>
         </div>
     </div>
 </nav>

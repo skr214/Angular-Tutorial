@@ -1,0 +1,59 @@
+<div class="container mt-5 ">
+    <form class="row g-3" [formGroup]="studentForm">
+        @for (st of studentFormConfig; track st){
+        @if(st.type === 'text' || st.type === 'number' || st.type === 'email'){
+        <div class="col-md-6">
+            <label for="exampleFormControlInput1" class="form-label">{{st.label}}</label>
+            <input [type]="st.type" class="form-control" id="exampleFormControlInput1" [placeholder]="st.placeholder"
+                [formControlName]="st.key">
+            @if(studentForm.get(st.key)?.touched && studentForm.get(st.key)?.invalid) {
+            <div class="mt-2 text-danger">
+                {{getErrorMessage(st)}}
+            </div>
+            }
+
+        </div>
+        } @else if(st.type === 'select'){
+        <div class="col-md-6">
+            <label for="exampleFormControlInput1" class="form-label">{{st.label}}</label>
+            <select class="form-select" [formControlName]="st.key">
+                <option selected>Select {{st.label}}</option>
+                @for (opt of st.options; track opt){
+                <option [value]="opt">{{opt}}</option>
+                }
+            </select>
+            @if(studentForm.get(st.key)?.touched && studentForm.get(st.key)?.invalid) {
+            <div class="mt-2 text-danger">
+                {{getErrorMessage(st)}}
+            </div>
+            }
+        </div>
+        }@else if(st.type === 'checkbox'){
+        <div class="col-md-6">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="checkChecked" [formControlName]="st.key">
+                <label class="form-check-label" for="checkChecked">
+                    {{st.label}}
+                </label>
+            </div>
+            @if(studentForm.get(st.key)?.touched && studentForm.get(st.key)?.invalid) {
+            <div class="mt-2 text-danger">
+                {{getErrorMessage(st)}}
+            </div>
+            }
+        </div>
+        } @else if(st.type === 'radio'){
+        <div class="col-md-6">
+            @for (obs of st.options; track $index) {
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="radioDefault1" [formControlName]="st.key"
+                    [value]="obs">
+                {{obs}}
+            </div>
+            }
+        </div>
+        }
+        }
+    </form>
+    <button type="submit" class="btn btn-primary mt-3" (click)="onSubmit()">Submit</button>
+</div>

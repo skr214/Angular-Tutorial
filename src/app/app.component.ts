@@ -24,4 +24,9 @@ export class AppComponent {
     this.theme.isDark$.subscribe(v => this.isDark = v);
   }
 
+  isDarkMode(isDark: boolean) {
+    this.isDark = isDark;
+    this.theme.toggle();
+  }
+
 }

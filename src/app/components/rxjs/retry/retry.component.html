@@ -9,8 +9,7 @@
             <b>Example:</b> <code>source$.pipe(retry(3))</code> → retries the source Observable up to 3 times on
             error.<br><br>
             <b>retryWhen:</b> Allows customizing the retry logic by providing a notifier Observable. Useful for more
-            complex
-            retry scenarios.<br>
+            complex retry scenarios. <strong>Depricated instand of use Retry with a custom strategy </strong><br>
             <b>Example:</b> <code>source$.pipe(retryWhen(errors => errors.pipe(delay(1000))))</code> → retries after 1
             second delay on error.<br><br>
             <b>scan:</b> Applies an accumulator function over the source Observable, returning the accumulated result.
@@ -24,11 +23,18 @@
     </div>
     <br>
     <div class="row">
-        <div class="col-md-6">
-            <p class="py-2 px-2">
-                <strong>Ex - 01 | retry </strong>
-            </p>
-            <hr>
+        <div class="col-md-12 text-center">
+            <button class="btn btn-primary" type="button" (click)="getData()">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"
+                    *ngIf="isFetching"></span>
+                {{isFetching ? 'Fetching....' : 'Fetch User Data'}}
+            </button>
+            <br><br>
+            <p>Status: <strong [ngClass]="getStatusClass()">{{statusMessage}}</strong></p>
+        </div>
+    </div>
+    <div class="row" *ngIf="userData">
+        <div class="col-md-12">
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -47,13 +53,6 @@
                     </tr>
                 <tbody>
             </table>
-        </div>
-        <div class="col-md-6">
-            <p class="py-2 px-2">
-                <strong>Ex - 02 | takeLast(n) </strong>
-            </p>
-            <hr>
-            <ul id="container2"></ul>
         </div>
     </div>
 </div>

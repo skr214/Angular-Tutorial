@@ -1,0 +1,23 @@
+<div class="demo">
+
+    <h2>Lifecycle Demo Component</h2>
+
+    <div class="message-box">
+        <strong>Message:</strong> {{ message }}
+    </div>
+
+    <div #viewBox class="view-box">
+        ViewChild Element
+    </div>
+
+    <div class="content-box">
+        <h4>Projected Content:</h4>
+        <ng-content></ng-content>
+    </div>
+
+    <h4>Lifecycle Logs:</h4>
+    <ul class="logs">
+        <li *ngFor="let log of logs">{{ log }}</li>
+    </ul>
+
+</div>

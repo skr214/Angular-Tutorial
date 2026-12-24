@@ -1,7 +1,6 @@
 <div class="app-container">
-    <app-header></app-header>
+    <app-header (isDark)="isDarkMode($event)"></app-header>
     <div class="main-content" [ngClass]="{ 'dark-mode': isDark, 'light-mode': !isDark }">
-        <button (click)="theme.toggle()">Toggle Theme</button>
         <router-outlet></router-outlet>
     </div>
     <app-footer></app-footer>

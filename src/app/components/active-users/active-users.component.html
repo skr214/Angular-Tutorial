@@ -24,7 +24,7 @@
             <p><strong>Username:</strong> {{ selectedUser.username }}</p>
             <p><strong>Account Type:</strong> {{ selectedUser.accountType | titlecase}}</p>
             <p><strong>Gender:</strong> {{ selectedUser.gender | titlecase}}</p>
-            <p><strong>Password:</strong> {{ selectedUser.password }}</p>
+            <p><strong>Password:</strong> {{ '*'.repeat(selectedUser.password.length) }}</p>
             <p><strong>Accepted Terms:</strong> {{ selectedUser.acceptTerms ? 'Yes' : 'No' }}</p>
 
             <div class="action-buttons">

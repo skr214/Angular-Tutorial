@@ -13,7 +13,6 @@
       "id": "1"
     },
     {
-      "id": "6ed2",
       "firstName": "Smruti",
       "lastName": "Sahoo",
       "email": "ss@gmail.com",
@@ -23,7 +22,7 @@
       "gender": "female",
       "password": "Cvrce@123",
       "confirmPassword": "Cvrce@123",
-      "acceptTerms": true
+      "id": "6ed2"
     },
     {
       "firstName": "Sonu",
@@ -51,13 +50,13 @@
       "acceptTerms": true
     },
     {
-      "firstName": "son",
-      "lastName": "kum",
+      "firstName": "Sonu",
+      "lastName": "Kumar",
       "email": "s@gmail.com",
-      "phoneNumber": 87655354,
+      "phoneNumber": "8765535489",
       "username": "jjgf099",
       "accountType": "admin",
-      "gender": "other",
+      "gender": "male",
       "password": "yihgkjkj",
       "confirmPassword": "ihihihu",
       "id": "5a8c"

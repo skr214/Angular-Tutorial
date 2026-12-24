@@ -1,0 +1,16 @@
+<div class="container">
+    <h1 class="title">Lifecycle Hooks Playground</h1>
+
+    <div class="actions">
+        <button (click)="changeMessage()">Change Input</button>
+        <button (click)="toggle()">Destroy/Create</button>
+    </div>
+
+    <div class="card">
+        <app-lifecycle-demo *ngIf="show" [message]="message">
+            <p #projectedContent>
+                This is projected content from parent
+            </p>
+        </app-lifecycle-demo>
+    </div>
+</div>

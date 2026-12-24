@@ -3,9 +3,6 @@
 /* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
 
-/* Importing Bootstrap SCSS file. */
-@import 'bootstrap/scss/bootstrap';
-
 .dark-mode {
     background-color: #000;
     color: #fff;
@@ -81,3 +78,5 @@ ul.techList.success li {
     border-color: #83c090;
     color: #4fb152;
 }
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

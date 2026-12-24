@@ -57,6 +57,16 @@ export const routes: Routes = [
         canActivate: [authGuard]
     },
     {
+        path: 'lifecycle-hooks',
+        loadComponent: () => import('./components/lifecycle-hooks/lifecycle-parent/lifecycle-parent.component').then(m => m.LifecycleParentComponent),
+        canActivate: [authGuard]
+    },
+    {
+        path: 'dynamic-reactive-form',
+        loadComponent: () => import('./components/dynamic-reactive-form/dynamic-form/dynamic-form.component').then(m => m.DynamicFormComponent),
+        canActivate: [authGuard]
+    },
+    {
         path: '**',
         component: PageNotFoundComponent
     }
